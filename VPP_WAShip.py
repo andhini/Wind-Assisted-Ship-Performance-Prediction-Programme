@@ -523,6 +523,7 @@ def Hull_HoltropMennen(ship,beta,Us):
     R_A = 0.5*phys().rho_w*Us**2*S_s_HM*C_A
 
     R0 = -1*(R_F*(1+k1)+R_App+R_W+R_B+R_Tr+R_A)
+    R0 = (1+0.0)* R0 # + 0.xx for added resistance due to heavy weather condition
     R_total = np.array([R0,0.,0.,0.,0.,0.],dtype=float)
     F_M = np.array([R_total]).T
     return F_M,k1,Cf,C_A,F_M[0][0]*Us,-R0
@@ -674,6 +675,9 @@ def Hull_Fujiwara(ship,hull_properties,beta,Us,phi_h,printval=False):
             [-0.0312, -0.0582, -1.1221, +2.4186, +1.5020, +2.5521]])
     else:
         print("Only accept input of a list or None")
+
+    ## additional resistance to compensate calm water resistance due to a certain env condition    
+    if(hull.X_prime_added!=None): X0 = X0*(1+hull.X_prime_added)
 
     Xh = -X0 + (ci[0,0]*beta**2 +ci[0,1]*beta*phi_h+ ci[0,2]*phi_h**2+ ci[0,3]*beta**4)
     Yh = ci[1,0]*beta + ci[1,1]*phi_h + ci[1,2]*beta**3 + ci[1,3]*(beta**2)*phi_h + \
@@ -853,9 +857,9 @@ def Rudder(ship,rudder_properties,prop_properties,beta,Us,rudder_delta,ni,p_in,t
     u_R = epsilon*(1-Wp)*small_u*sqrt(eta_p*(1+kappa*(sqrt(1+8*KT/(pi*J**2))-1))**2+(1-eta_p))
     # u_R = (0.7*pi*ni*prop.D)*1. ## another version  from okuda et al.
     v_R = Us*gamma_R*beta ## with yaw_rate=0 because it's steady
-    alpha_R = rudder_delta-atan(-v_R/u_R)
+    alpha_R = rudder_delta-atan2(v_R,u_R) 
     UR = sqrt(v_R**2+u_R**2)
-    FN = np.array([0.,0.5*phys().rho_w*rudd.AR*(UR**2)*f_A*sin(alpha_R),0.],dtype=float)
+    FN = np.array([0.,0.5*phys().rho_w*rudd.area*(UR**2)*f_A*sin(alpha_R),0.],dtype=float)
     # print('current FN=',FN[1]/1000,'kNm','UR=',UR, 'alpha_R=',alpha_R,'f_A=',f_A,'Us=',Us)
     ## rotate the frame of reference pi rads
 

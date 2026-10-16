@@ -19,7 +19,7 @@ def main():
     filepath= os.path.abspath(__file__)
     maindir=os.path.dirname(filepath)+'/'
     ## ---- new initialization & inputs ------##
-    Us_input = 11./1.9438  ## m/s, ship speed
+    Us_input = 9./1.9438  ## m/s, ship speed
     
     ## for multisolve, set 'indata=True' then input the TWAs & TWs instead of the single ones.
     ## Data below is for 35 TWA and 7 TWS. Pay attention to the units
@@ -75,7 +75,7 @@ def run_case(args):
 def VPP_4DOF_solver(Us_input,TWA,TWS):
     ## ---- Initialization & inputs ------##
     rps = 80./60. ## rps, prop rotation
-    PD = 0.67 ## non dimensional, P/D
+    PD = 0.73 ## non dimensional, P/D
     D = 7.3 ## metre, prop diameter
     pitch = PD*D ## metre pitch
 

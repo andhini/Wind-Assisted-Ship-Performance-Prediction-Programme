@@ -9,9 +9,9 @@ from VPP_WAShip import stationary_VPP as VPP
 from Aframax import *
 
 ## ----------- Initialization & inputs ---------##
-Us_input = 9./1.9438  ## m/s, ship speed
-rps = 81/60. ## rps, prop rotation
-PD = 0.745 ## non dimensional, P/D
+Us_input = 13./1.9438  ## m/s, ship speed
+rps = 85/60. ## rps, prop rotation
+PD = 0.73 ## non dimensional, P/D
 D = 7.3 ## metre, prop diameter
 pitch = PD*D ## metre
 

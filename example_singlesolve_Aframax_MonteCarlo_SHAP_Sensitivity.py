@@ -37,7 +37,7 @@ Filepath= os.path.abspath(__file__)
 Trainingdir=os.path.dirname(Filepath)+'/'
 
 Training= False # False will skip training with RandomForrest, and will read TrainingDat below
-TrainingDat="13kts_fullyload" # or "9kts_ballast2"
+TrainingDat="11kts_ballast" # or "9kts_ballast"
 
 # LOAD WIND PROBABILITY GRID
 def load_wind_probability():
@@ -63,7 +63,7 @@ def monte_carlo_worker(args):
     y_list = []
     n_failed = 0
 
-    Us_input = 13.0 / 1.9438452 # m/s
+    Us_input = 11.0 / 1.9438452 # m/s
 
     for i in range(N_local):
 
@@ -99,8 +99,8 @@ def first_order_sensitivity(xi, y, nbins=20):
 
 def VPP_4DOF_solver(Us_input,TWA,TWS):
     ## ---- Initialization & inputs ------##
-    rps = 82./60. ## rps, prop rotation
-    PD = 0.645 ## non dimensional, P/D
+    rps = 80./60. ## rps, prop rotation
+    PD = 0.675 ## non dimensional, P/D
     D = 7.3 ## metre, prop diameter
     pitch = PD*D ## metre pitch
 
@@ -167,7 +167,7 @@ def main():
         print("Training starts. \nLoading wind probability...")
         TWAs, TWSs, probs = load_wind_probability()
 
-        num_workers = cpu_count()
+        num_workers = cpu_count()-1
         N_per_worker = TOTAL_SAMPLES // num_workers
 
         print(f"Running Monte Carlo in parallel on {num_workers} CPUs...")

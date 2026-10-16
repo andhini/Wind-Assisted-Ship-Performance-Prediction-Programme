@@ -16,7 +16,7 @@ def Aframax_ship():
     COB = np.array([-2.02/100*LPP+0.5*abs(LPP-LBT_WL[0]),0.0,7.5-3.6]) #m, center of buoyancy from 1/2*L_WL ,midship,COG-Z
     GM = 17.59# UNKNOWN,m, upright from COG
 
-    # ## in fully loaded condition, uncomment corresponded parameters above, and use the following!
+    # ## in fully loaded condition, comment corresponded parameters above, and use the following:
     # W_s = 120000.*1000 #kg, displ in mass term, fully loaded
     # LPP = 234.34 #m, Length between perpendicular (WL length from bow to mid of rudder)
     # COG = np.array([LPP/2,0.0,13.6-2.88]) ##UNKNOWN; m,distances: [longitudinal from stern,mid,vertical from keel]
@@ -56,6 +56,7 @@ class hull_resistance():
         ## if self.ci=None, use fujiwara by default
 
         self.ci = None  # if None, use fujiwara by default
+        self.X_prime_added = None # None, or a value; additional resistance for calm water resistance due to environment condition
 
 class Aframax_rudd():
     def __init__(self):
@@ -66,12 +67,21 @@ class Aframax_rudd():
         self.AR = (self.h**2)/self.area
         self.COP1 = np.array([-117.24,0.,Aframax_ship()[2][2]-4.]) # rudder's Center of Pressure from CoG
         self.COP2 = np.array([0.,0.,0.])# rudder's Center of Pressure from CoG, zeros if only 1 prop propvided
-        self.aH =  54  ## rudder force coefficient, non-dimensional
-        self.aH_K = -42 # if different than SideForce aH, put 'None' if unused
+        ## old:
+        # self.aH =  54  ## rudder force coefficient, non-dimensional
+        # self.aH_K = -42 # if different than SideForce aH, put 'None' if unused
+        # self.xH_prime =  -0.464 ##   moment coefficient xH=xH_prime*LPP
+        # self.kappa = -.5 ## kx/epsilon adjusting Fujiwara, straightening coefficient, non-dimensional
+        # self.C_1mintR = 19.5  ## None if using Fujiwara, non-dimensional
+        # self.epsilon = 1.09 ## None if using Fujiwara, non-dimensional
+        ## new:
+        self.aH =  0.312  ## rudder force coefficient, non-dimensional
+        self.aH_K = None # if different than SideForce aH, put 'None' if unused
         self.xH_prime =  -0.464 ##   moment coefficient xH=xH_prime*LPP
-        self.kappa = -.5 ## kx/epsilon adjusting Fujiwara, straightening coefficient, non-dimensional
-        self.C_1mintR = 19.5  ## None if using Fujiwara, non-dimensional
+        self.kappa = .5 ## kx/epsilon adjusting Fujiwara, straightening coefficient, non-dimensional
+        self.C_1mintR = 1-0.387  ## None if using Fujiwara, non-dimensional
         self.epsilon = 1.09 ## None if using Fujiwara, non-dimensional
+
 
 class Aframax_prop():
     def __init__(self,inUs,inn,inp):
@@ -88,12 +98,9 @@ class Aframax_prop():
         self.A0 = 100 # outlet diameter, same unit with AE
 
         ## Others, for ballast, uncommented for fully loaded
-        self.Tp = 0.24 ##0.24## thrust deduction factor: None if unknown
-        self.Wp0 = 0.12 ##0.12 ## wake fraction: None if unknown
-        ## Others, for fully loaded, uncommented for ballast
-        # self.Tp = 0.## thrust deduction factor: None if unknown
-        # self.Wp0 = 0.393 ## wake fraction: None if unknown
-
+        self.Tp = 0.24## thrust deduction factor: None if unknown
+        self.Wp0 = 0.12 ## wake fraction: None if unknown
+        
         ## ship initial speed if fixed
         self.Us = inUs # m/s ## 11./1.94384
 
