@@ -1,9 +1,12 @@
 # Wind-Assisted-Ship-Performance-Prediction-Programme
-![Tanker animation with 6 Rigid Wing Sails](https://github.com/andhini/Wind-Assisted-Ship-Performance-Prediction-Programme/blob/master/tanker_wingsail_animation.gif)
 
-This is a Performance Prediction Programme for wind-assisted ship in collaboration with the University of Southampton. This project is funded by the UK Research and Innovation (UKRI)-Innovate UK. This PPP is generated in accordance with the manuscript submitted for Ocean Engineering (DOI will be provided later). Please consult the paper for further info. <br />
+<p align="center">
+  <img src="tanker_wingsail_animation.gif" alt="Tanker animation with 6 Rigid Wing Sails" width="600">
+</p>
 
-Please refer to the manual of the program in a pdf file (will be provided later). Currently, master branch is the most updated version. The main code is as follows, and should not be modified: <br />
+This is a Performance Prediction Programme for wind-assisted ship in collaboration with the University of Southampton. This project is funded by the UK Research and Innovation (UKRI)-Innovate UK. This PPP is generated in accordance with the manuscript submitted for Ocean Engineering (DOI will be provided later). Please consult the paper for further info and detailed equations. <br />
+
+Please refer to the manual of the program in a pdf file (will be provided later). Currently, master branch is the most updated version. The following main code should not be modified: <br />
 - VPP_WAShip.py <br />
 
 There are two collections of aerodynamic data for different wing-sails that support the main code: <br />
