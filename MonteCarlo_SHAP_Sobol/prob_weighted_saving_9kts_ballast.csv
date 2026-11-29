@@ -1,0 +1,15 @@
+quantity,value
+P_total,0.996
+grid_n,1228.0
+grid_mass_solved,0.9696787148594378
+grid_unweighted,-22.417336420364474
+grid_weighted,-13.121716789754538
+grid_fuel_weighted,-12.79209267378516
+grid_weighted_rejected_as_0,-12.723849473438687
+mc_n,10417.0
+mc_unweighted,-22.29166763109652
+mc_weighted,-12.853128163110437
+mc_fuel_weighted,-12.529967761678162
+mc_ess,6407.117723107414
+mc_weighted_ci_lo,-13.195478624802313
+mc_weighted_ci_hi,-12.518927427459307

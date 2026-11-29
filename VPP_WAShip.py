@@ -108,7 +108,7 @@ def stationary_VPP(aerofile,aero_data,algorithm_option,variable_option,
         else :
             wind_dir = TWAs
             wind_speed = TWSs
-        colors =cm.Blues(np.linspace(0.4, 1.,num=int(6)))
+        colors =cm.Blues(np.linspace(0.4, 1.,num=len(wind_speed)))
         data_arr = np.empty((len(wind_dir), len(wind_speed),6), float) # data buffer
 
         ## 4-pair different inital conditions to try if not converging, calling init[][]
